@@ -1,0 +1,34 @@
+<div class="workout-list-container">
+  <header class="page-header">
+    <h1>💪 Каталог тренировок</h1>
+  </header>
+
+  <div class="filters">
+    <select [(ngModel)]="filterType" (change)="loadWorkouts()">
+      <option value="">Все типы</option>
+      <option value="strength">Силовые</option>
+      <option value="cardio">Кардио</option>
+      <option value="flexibility">Гибкость</option>
+      <option value="mixed">Смешанные</option>
+    </select>
+    <select [(ngModel)]="filterDifficulty" (change)="loadWorkouts()">
+      <option value="">Все уровни</option>
+      <option value="beginner">Начинающий</option>
+      <option value="intermediate">Средний</option>
+      <option value="advanced">Продвинутый</option>
+    </select>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">Загрузка...</div>
+  <div *ngIf="!isLoading" class="workouts-grid">
+    <div *ngFor="let workout of workouts" class="workout-card" (click)="viewWorkout(workout.id)">
+      <h3>{{ workout.name }}</h3>
+      <p>{{ workout.description }}</p>
+      <div class="workout-meta">
+        <span class="badge">{{ workout.workout_type }}</span>
+        <span class="badge">{{ workout.difficulty }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,58 @@
+<div class="recommendations-container">
+  <header class="page-header">
+    <h1>🤖 AI-Рекомендации тренировок</h1>
+    <p class="subtitle">Персонализированные предложения на основе вашего прогресса</p>
+  </header>
+
+  <div *ngIf="isLoading" class="loading">Загрузка рекомендаций...</div>
+
+  <div *ngIf="!isLoading && recommendations" class="recommendations-content">
+    <section class="analysis-section">
+      <h2>Анализ ваших тренировок</h2>
+      <div class="analysis-grid">
+        <div class="analysis-card">
+          <h3>Всего тренировок</h3>
+          <p class="stat">{{ recommendations.analysis.total_workouts }}</p>
+        </div>
+        <div class="analysis-card">
+          <h3>Средняя частота</h3>
+          <p class="stat">{{ recommendations.analysis.avg_frequency }} в неделю</p>
+        </div>
+        <div class="analysis-card">
+          <h3>Тренд прогресса</h3>
+          <p class="stat">{{ recommendations.analysis.progress_trend === 'improving' ? '📈 Улучшение' : '➡️ Стабильно' }}</p>
+        </div>
+      </div>
+      <div class="recommendation-reason">
+        <p><strong>Рекомендация:</strong> {{ recommendations.analysis.recommendation_reason }}</p>
+      </div>
+    </section>
+
+    <section class="recommendations-section">
+      <h2>Рекомендуемые тренировки</h2>
+      <div *ngIf="recommendations.recommendations.length === 0" class="empty-state">
+        <p>Пока нет рекомендаций. Начните записывать тренировки!</p>
+      </div>
+      <div class="recommendations-grid">
+        <div *ngFor="let rec of recommendations.recommendations" class="recommendation-card">
+          <div class="priority-badge" [style.background-color]="getConfidenceColor(rec.confidence_score)">
+            Приоритет: {{ rec.priority }}/5
+          </div>
+          <h3>{{ rec.workout?.name || 'Тренировка #' + rec.workout_id }}</h3>
+          <p class="reason">{{ rec.reason }}</p>
+          <div class="confidence">
+            <span>Уверенность: {{ (rec.confidence_score * 100).toFixed(0) }}%</span>
+            <div class="confidence-bar">
+              <div class="confidence-fill" 
+                   [style.width.%]="rec.confidence_score * 100"
+                   [style.background-color]="getConfidenceColor(rec.confidence_score)">
+              </div>
+            </div>
+          </div>
+          <button (click)="viewWorkout(rec.workout_id)" class="btn-view">Посмотреть тренировку</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+

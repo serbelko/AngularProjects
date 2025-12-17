@@ -1,0 +1,19 @@
+<div class="workout-detail-container">
+  <div *ngIf="isLoading" class="loading">Загрузка...</div>
+  <div *ngIf="!isLoading && workout" class="workout-detail">
+    <h1>{{ workout.name }}</h1>
+    <p>{{ workout.description }}</p>
+    <div class="workout-info">
+      <span class="badge">{{ workout.workout_type }}</span>
+      <span class="badge">{{ workout.difficulty }}</span>
+    </div>
+    <h2>Упражнения</h2>
+    <div class="exercises-list">
+      <div *ngFor="let exercise of workout.exercises" class="exercise-item">
+        <h3>{{ exercise.name }}</h3>
+        <p>{{ exercise.description }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
